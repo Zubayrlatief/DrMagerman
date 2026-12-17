@@ -1,4 +1,4 @@
-import { getSiteUrl, absoluteUrl } from './siteConfig'
+import { getSiteUrl, absoluteUrl, FACEBOOK_URL } from './siteConfig'
 
 const ZAR_MEDIA_ID = 'https://zarmediagroup.com/#organization'
 
@@ -103,7 +103,7 @@ export function injectStructuredData() {
           description: '1st and last Saturday of each month only'
         }
       ],
-      sameAs: [],
+      sameAs: [FACEBOOK_URL],
       isAcceptingNewPatients: true
     },
     {

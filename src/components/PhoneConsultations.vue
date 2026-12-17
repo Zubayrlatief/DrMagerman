@@ -23,10 +23,15 @@
     <ol class="phone-consults__steps">
       <li>
         <span class="phone-consults__num" aria-hidden="true">1</span>
-        <h3>Book by email</h3>
-        <p>
-          Email <a :href="mailtoHref" @click="trackEmailClick">{{ consults.bookingEmail }}</a><template v-if="showFormButton">
-          or use the form on this page and choose &ldquo;Telephone Consultation&rdquo;</template>.
+        <h3>Book by email or Facebook</h3>
+        <p v-if="showFormButton">
+          Email <a :href="mailtoHref" @click="trackEmailClick">{{ consults.bookingEmail }}</a>,
+          message us on <a :href="facebookUrl" target="_blank" rel="noopener noreferrer" @click="trackFacebookClick">Facebook</a>,
+          or use the form on this page and choose &ldquo;Telephone Consultation&rdquo;.
+        </p>
+        <p v-else>
+          Email <a :href="mailtoHref" @click="trackEmailClick">{{ consults.bookingEmail }}</a>
+          or message us on <a :href="facebookUrl" target="_blank" rel="noopener noreferrer" @click="trackFacebookClick">Facebook</a>.
         </p>
       </li>
       <li>
@@ -58,6 +63,13 @@
 
     <div class="phone-consults__actions">
       <a :href="mailtoHref" class="btn btn-primary" @click="trackEmailClick">Email to book</a>
+      <a
+        :href="facebookUrl"
+        class="btn btn-secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+        @click="trackFacebookClick"
+      >Message us on Facebook</a>
       <button
         v-if="showFormButton"
         type="button"
@@ -79,6 +91,7 @@
 import { computed } from 'vue'
 import { HOLIDAY_PHONE_CONSULTS, shouldShowHolidayPhoneConsults } from '../practice/hoursNotice'
 import { trackEvent } from '../analytics'
+import { FACEBOOK_URL } from '../seo/siteConfig'
 
 defineProps({
   showFormButton: { type: Boolean, default: false }
@@ -86,6 +99,7 @@ defineProps({
 defineEmits(['use-form'])
 
 const consults = HOLIDAY_PHONE_CONSULTS
+const facebookUrl = FACEBOOK_URL
 const visible = computed(() => shouldShowHolidayPhoneConsults())
 
 const mailtoHref = computed(() => {
@@ -98,6 +112,10 @@ const mailtoHref = computed(() => {
 
 function trackEmailClick() {
   trackEvent('phone_consult_email_click')
+}
+
+function trackFacebookClick() {
+  trackEvent('phone_consult_facebook_click')
 }
 </script>
 
