@@ -10,6 +10,7 @@ const safeErrorDetails = (error) => ({
 
 const SUBJECT_LABELS = {
   appointment: 'Book Appointment',
+  'phone-consult': 'Telephone Consultation',
   general: 'General Enquiry',
   prescription: 'Prescription Refill',
   other: 'Other'

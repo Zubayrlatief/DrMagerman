@@ -71,10 +71,12 @@ const router = createRouter({
   routes,
   scrollBehavior(to) {
     if (to.hash) {
+      // Clear the sticky notice banner + header, whose height changes with the banner text
+      const stickyTop = document.querySelector('.site-top')?.offsetHeight || 64
       return {
         el: to.hash,
         behavior: 'smooth',
-        top: 80
+        top: stickyTop + 16
       }
     }
     return { top: 0 }

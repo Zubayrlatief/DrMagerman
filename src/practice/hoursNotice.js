@@ -17,10 +17,31 @@ export const TEMPORARY_CLOSURE = {
   title: "Season's greetings!",
   // Shown before `start`
   upcomingText:
-    "We close for the holidays on Friday, 18 December and will be back to see you on Wednesday, 6 January 2027.",
+    "We close for the holidays on Friday, 18 December and reopen at 9am on Wednesday, 6 January 2027.",
   // Shown from `start` to `end`
   activeText:
-    "We're away for the holidays and will be back to see you on Wednesday, 6 January 2027."
+    "We're closed for the holidays and reopen at 9am on Wednesday, 6 January 2027.",
+  // Phone-width versions for the sticky top banner, so it stays short
+  shortUpcomingText: 'We close on 18 December and reopen at 9am on Wednesday, 6 January.',
+  shortActiveText: 'Closed until 9am on Wednesday, 6 January.'
+}
+
+/**
+ * Telephone consultations while the practice is closed (Dr Magerman's patient
+ * email of 17 Dec 2026). Shown with the closure notice and hidden with it on
+ * the reopening day. The booking email is info@, which she has forwarded to
+ * her own inbox for the break.
+ */
+export const HOLIDAY_PHONE_CONSULTS = {
+  enabled: true,
+  anchor: 'telephone-consultations',
+  bookingEmail: 'info@drmagerman.co.za',
+  fee: 'R450',
+  reopens: '9am on Wednesday, 6 January 2027',
+  // One sentence added to the closure notice, before the "How to book" link
+  upcomingLine: 'Dr Magerman will offer telephone consultations by appointment during the break.',
+  activeLine: 'Dr Magerman is offering telephone consultations by appointment until then.',
+  shortLine: 'Telephone consultations by appointment.'
 }
 
 function toLocalDayString(date) {
@@ -44,4 +65,8 @@ export function isTemporaryClosureUpcoming(date = new Date()) {
 export function shouldShowTemporaryClosureNotice(date = new Date()) {
   if (!TEMPORARY_CLOSURE.enabled) return false
   return toLocalDayString(date) <= TEMPORARY_CLOSURE.end
+}
+
+export function shouldShowHolidayPhoneConsults(date = new Date()) {
+  return HOLIDAY_PHONE_CONSULTS.enabled && shouldShowTemporaryClosureNotice(date)
 }

@@ -32,8 +32,13 @@
         Walk-ins are welcome between {{ outage.walkInHours }}.
       </p>
       <p v-else>
-        <strong>{{ closure.title }}</strong>
-        {{ active ? closure.activeText : closure.upcomingText }}
+        <strong>{{ closure.title }}</strong>{{ ' ' }}
+        <span class="hours-closure-notice__long">{{ longText }}</span>
+        <span v-if="variant === 'banner'" class="hours-closure-notice__short">{{ shortText }}</span>
+        <template v-if="phoneConsultsOn">{{ ' ' }}<router-link
+            :to="{ path: '/contact', hash: `#${phoneConsults.anchor}` }"
+            class="hours-closure-notice__link"
+          >How to book&nbsp;&rarr;</router-link></template>
       </p>
     </div>
   </div>
@@ -43,8 +48,10 @@
 import { computed } from 'vue'
 import {
   COMMUNICATION_OUTAGE,
+  HOLIDAY_PHONE_CONSULTS,
   TEMPORARY_CLOSURE,
   isTemporaryClosureActive,
+  shouldShowHolidayPhoneConsults,
   shouldShowTemporaryClosureNotice
 } from '../practice/hoursNotice'
 
@@ -62,6 +69,20 @@ const outageActive = computed(() => outage.enabled)
 const visible = computed(() => outage.enabled || shouldShowTemporaryClosureNotice())
 const active = computed(() => isTemporaryClosureActive())
 const festive = computed(() => !outage.enabled && closure.theme === 'festive')
+const phoneConsults = HOLIDAY_PHONE_CONSULTS
+const phoneConsultsOn = computed(() => shouldShowHolidayPhoneConsults())
+const longText = computed(() =>
+  [
+    active.value ? closure.activeText : closure.upcomingText,
+    phoneConsultsOn.value && (active.value ? phoneConsults.activeLine : phoneConsults.upcomingLine)
+  ].filter(Boolean).join(' ')
+)
+const shortText = computed(() =>
+  [
+    active.value ? closure.shortActiveText : closure.shortUpcomingText,
+    phoneConsultsOn.value && phoneConsults.shortLine
+  ].filter(Boolean).join(' ')
+)
 </script>
 
 <style scoped>
@@ -138,6 +159,36 @@ const festive = computed(() => !outage.enabled && closure.theme === 'festive')
 
 .hours-closure-notice strong {
   font-weight: 700;
+}
+
+.hours-closure-notice__short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hours-closure-notice--banner .hours-closure-notice__long {
+    display: none;
+  }
+
+  .hours-closure-notice--banner .hours-closure-notice__short {
+    display: inline;
+  }
+}
+
+.hours-closure-notice__link {
+  font-weight: 700;
+  color: var(--cb-accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.hours-closure-notice__link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.hours-closure-notice--festive.hours-closure-notice--banner .hours-closure-notice__link {
+  color: #fde68a;
 }
 
 @media (max-width: 640px) {

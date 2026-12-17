@@ -12,8 +12,10 @@
 
     <section class="contact-content">
       <div class="container">
+        <PhoneConsultations show-form-button @use-form="startPhoneConsultBooking" />
+
         <div class="contact-top">
-          <div class="contact-form-section neo-card">
+          <div class="contact-form-section neo-card" id="contact-form">
             <h2>Send a Message</h2>
             <p class="form-description">Complete the form and we will send your enquiry directly to the practice email address.</p>
             <p class="form-disclaimer">
@@ -38,6 +40,7 @@
               <div class="form-group">
                 <label for="name">Full Name *</label>
                 <input
+                  ref="nameInput"
                   type="text"
                   id="name"
                   v-model="form.name"
@@ -74,6 +77,7 @@
                 <select id="subject" v-model="form.subject" required>
                   <option value="">Select a subject</option>
                   <option value="appointment">Book Appointment</option>
+                  <option v-if="phoneConsultsOn" value="phone-consult">Telephone Consultation</option>
                   <option value="general">General Enquiry</option>
                   <option value="prescription">Prescription Refill</option>
                   <option value="other">Other</option>
@@ -206,8 +210,20 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 import HoursClosureNotice from '../components/HoursClosureNotice.vue'
+import PhoneConsultations from '../components/PhoneConsultations.vue'
+import { shouldShowHolidayPhoneConsults } from '../practice/hoursNotice'
+
+const phoneConsultsOn = computed(() => shouldShowHolidayPhoneConsults())
+const nameInput = ref(null)
+
+async function startPhoneConsultBooking() {
+  form.value.subject = 'phone-consult'
+  await nextTick()
+  document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  nameInput.value?.focus({ preventScroll: true })
+}
 
 const PRACTICE_ADDRESS =
   '226 Thornton Road, Lawson Place, Belthorn, Cape Town 7784, South Africa'
@@ -353,6 +369,10 @@ const handleSubmit = async () => {
 .contact-form-section,
 .contact-sidebar {
   min-width: 0;
+}
+
+.contact-form-section {
+  scroll-margin-top: 9rem;
 }
 
 .contact-sidebar {
