@@ -13,7 +13,7 @@
       </div>
       <div>
         <p class="phone-consults__tag">Holiday period: 19 December &ndash; 5 January</p>
-        <h2 id="phone-consults-heading">Virtual consultations over the holidays</h2>
+        <h2 id="phone-consults-heading">Telephone consultations over the holidays</h2>
         <p class="phone-consults__lead">
           Dr Magerman is consulting by telephone during the holiday break, strictly by appointment.
         </p>

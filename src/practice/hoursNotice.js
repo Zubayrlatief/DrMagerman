@@ -38,10 +38,11 @@ export const HOLIDAY_PHONE_CONSULTS = {
   bookingEmail: 'info@drmagerman.co.za',
   fee: 'R450',
   reopens: '9am on Wednesday, 6 January 2027',
-  // One sentence added to the closure notice, before the "How to book" link
-  upcomingLine: 'Dr Magerman will offer virtual consultations over the holidays, by appointment.',
-  activeLine: 'Dr Magerman is offering virtual consultations over the holidays, by appointment.',
-  shortLine: 'Virtual consultations over the holidays, by appointment.'
+  // Sentence added to the closure notice: before + linked text + after.
+  // The link goes to the booking steps on the Contact page.
+  lineBefore: 'Over the holiday period,',
+  lineLink: 'book here',
+  lineAfter: 'for a telephone consultation by appointment only.'
 }
 
 function toLocalDayString(date) {

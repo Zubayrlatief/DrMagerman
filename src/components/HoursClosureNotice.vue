@@ -35,10 +35,10 @@
         <strong>{{ closure.title }}</strong>{{ ' ' }}
         <span class="hours-closure-notice__long">{{ longText }}</span>
         <span v-if="variant === 'banner'" class="hours-closure-notice__short">{{ shortText }}</span>
-        <template v-if="phoneConsultsOn">{{ ' ' }}<router-link
+        <template v-if="phoneConsultsOn">{{ ' ' + phoneConsults.lineBefore + ' ' }}<router-link
             :to="{ path: '/contact', hash: `#${phoneConsults.anchor}` }"
             class="hours-closure-notice__link"
-          >How to book&nbsp;&rarr;</router-link></template>
+          >{{ phoneConsults.lineLink }}</router-link>{{ ' ' + phoneConsults.lineAfter }}</template>
       </p>
     </div>
   </div>
