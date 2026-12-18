@@ -39,9 +39,9 @@ export const HOLIDAY_PHONE_CONSULTS = {
   fee: 'R450',
   reopens: '9am on Wednesday, 6 January 2027',
   // One sentence added to the closure notice, before the "How to book" link
-  upcomingLine: 'Dr Magerman will offer telephone consultations by appointment during the break.',
-  activeLine: 'Dr Magerman is offering telephone consultations by appointment until then.',
-  shortLine: 'Telephone consultations by appointment.'
+  upcomingLine: 'Dr Magerman will offer virtual consultations over the holidays, by appointment.',
+  activeLine: 'Dr Magerman is offering virtual consultations over the holidays, by appointment.',
+  shortLine: 'Virtual consultations over the holidays, by appointment.'
 }
 
 function toLocalDayString(date) {
